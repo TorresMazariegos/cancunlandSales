@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cancunland Sales - Inversión Única en la Selva Maya</title>
+    <title>Cancunland Sales - Terrenos y Casas de Lujo en Cancún</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -134,7 +134,7 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(135deg, rgba(13, 27, 62, 0.85), rgba(26, 47, 90, 0.7)),
-                        url('/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_27_53_PM.jpeg') center/cover no-repeat;
+                        url('imghome.jpg') center/cover no-repeat;
             z-index: -1;
         }
 
@@ -205,12 +205,7 @@
             color: var(--navy-blue);
         }
 
-        /* Features Section */
-        .features {
-            padding: 100px 20px;
-            background: var(--white);
-        }
-
+        /* Section Title Styles */
         .section-title {
             font-family: 'Playfair Display', serif;
             font-size: 48px;
@@ -225,6 +220,12 @@
             color: #666;
             max-width: 700px;
             margin: 0 auto 60px;
+        }
+
+        /* Land Section */
+        .land-section {
+            padding: 100px 20px;
+            background: var(--white);
         }
 
         .features-grid {
@@ -269,6 +270,334 @@
         .feature-card p {
             color: #555;
             line-height: 1.8;
+        }
+
+        /* Properties Section - MexHome Style */
+        .properties-section {
+            padding: 100px 20px;
+            background: var(--off-white);
+        }
+
+        .properties-grid {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card-mexhome {
+            position: relative;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+        }
+
+        .property-card-mexhome:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .property-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card-mexhome:hover .property-card-image {
+            transform: scale(1.05);
+        }
+
+        .property-placeholder {
+            width: 100%;
+            height: 100%;
+            background: url('propiedad1-1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .property-placeholder svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.3;
+            color: var(--navy-blue);
+        }
+
+        .property-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(13, 27, 62, 0.95), rgba(13, 27, 62, 0.7) 70%, transparent);
+            color: var(--white);
+            padding: 40px 30px;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--navy-blue);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .property-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .property-location {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-location svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .property-stats {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .property-stat {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-stat svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+        }
+
+        .property-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-view-photos {
+            background: var(--gold);
+            color: var(--navy-blue);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-view-photos:hover {
+            background: var(--beige);
+        }
+
+        .btn-contact {
+            background: transparent;
+            color: var(--white);
+            padding: 12px 25px;
+            border: 2px solid var(--white);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-contact:hover {
+            background: var(--white);
+            color: var(--navy-blue);
+        }
+
+        /* Photo Gallery Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 1200px;
+            width: 90%;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .modal-close svg {
+            width: 24px;
+            height: 24px;
+            color: var(--navy-blue);
+        }
+
+        .gallery-main {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: #000;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .gallery-nav button {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .gallery-nav button:hover {
+            background: var(--gold);
+        }
+
+        .gallery-nav svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .gallery-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            padding: 20px;
+            background: var(--off-white);
+        }
+
+        .gallery-thumb {
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .gallery-thumb.active {
+            border-color: var(--gold);
+        }
+
+        .gallery-thumb:hover {
+            opacity: 0.8;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-info {
+            padding: 30px;
+        }
+
+        .gallery-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+
+        .gallery-info .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gold);
         }
 
         /* Location Section */
@@ -327,7 +656,6 @@
             height: auto;
             display: block;
         }
-
         /* Gallery Section */
         .gallery {
             padding: 100px 20px;
@@ -492,7 +820,8 @@
         }
 
         .form-group input,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             width: 100%;
             padding: 15px;
             border: 2px solid #e0e0e0;
@@ -503,7 +832,8 @@
         }
 
         .form-group input:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group select:focus {
             outline: none;
             border-color: var(--gold);
         }
@@ -612,7 +942,6 @@
             animation: fadeInUp 0.8s ease forwards;
         }
 
-        /* Scroll animations */
         .scroll-reveal {
             opacity: 0;
             transform: translateY(50px);
@@ -624,15 +953,43 @@
             transform: translateY(0);
         }
 
+        /* WhatsApp floating button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
         /* Responsive */
         @media (max-width: 1024px) {
-            .location-content,
-            .investment-content {
+            .location-content {
                 grid-template-columns: 1fr;
             }
 
-            .investment-content .investment-image {
-                order: -1;
+            .properties-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -668,8 +1025,7 @@
                 font-size: 36px;
             }
 
-            .features-grid,
-            .gallery-grid {
+            .features-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -680,6 +1036,18 @@
 
             .contact-form {
                 padding: 30px 20px;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-card-mexhome {
+                height: 450px;
+            }
+
+            .gallery-main {
+                height: 400px;
             }
         }
 
@@ -697,35 +1065,14 @@
                 padding: 15px 35px;
                 font-size: 14px;
             }
-        }
 
-        /* WhatsApp floating button */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
+            .property-title {
+                font-size: 22px;
+            }
 
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
-        }
-
-        .whatsapp-float svg {
-            width: 35px;
-            height: 35px;
-            fill: white;
+            .property-price {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
@@ -735,12 +1082,11 @@
         <nav>
             <div class="logo">Cancunland <span>Sales</span></div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#inicio">Home</a></li>
+                <li><a href="#Lands">Lands</a></li>
+                <li><a href="#Homes">Homes </a></li>
                 <li><a href="#ubicacion">Ubicación</a></li>
-                <li><a href="#galeria">Galería</a></li>
-                <li><a href="#inversion">Inversión</a></li>
-                <li><a href="#contacto" class="cta-button">Contactar</a></li>
+                <li><a href="#contacto" class="cta-button">Contact us</a></li>
             </ul>
             <div class="menu-toggle" id="menuToggle">
                 <span></span>
@@ -754,19 +1100,207 @@
     <section class="hero" id="inicio">
         <div class="hero-background"></div>
         <div class="hero-content">
-            <h1 class="fade-in">El Corazón de la Selva Maya Te Espera</h1>
-            <p class="hero-subtitle fade-in">Una inversión única en 65 hectáreas de selva virgen con cenotes de cristal</p>
+            <h1 class="fade-in">Cancun Lux Homes and Lands</h1>
+            <p class="hero-subtitle fade-in">Welcome to your ally in acquiring the property of your dreams, with the best options in comfort, luxury and quality to make your buying experience a true pleasure.</p>
             <div class="hero-buttons fade-in">
-                <a href="#contacto" class="btn-primary">Agendar Visita</a>
-                <a href="#caracteristicas" class="btn-secondary">Conocer Más</a>
+                <a href="#Homes" class="btn-secondary">Lux Homes</a>
+                <a href="#Lands" class="btn-primary">Lands</a>
+            </div>
+        </div>
+    </section>    
+
+    <!-- Properties Section - MexHome Style -->
+    <section class="properties-section" id="Homes">
+        <h2 class="section-title scroll-reveal">Luxury homes in Cancun</h2>
+        <p class="section-subtitle scroll-reveal">The best options in comfort, luxury and quality</p>
+        
+        <div class="properties-grid">
+            <!-- Property 1: Selvamar -->
+            <div class="property-card-mexhome scroll-reveal">
+                <div class="property-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                </div>
+                <div class="property-badge">FOR SALE</div>
+                <div class="property-overlay">
+                    <h3 class="property-title">Luxury House in Selvamar</h3>
+                    <div class="property-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Residencial Selvamar, Cancún</span>
+                    </div>
+                    <div class="property-stats">
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <span>4 bedrooms</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>4.5 bathrooms</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v6a2 2 0 002 2h5.5M21 7v6a2 2 0 01-2 2H14M8 12h8M8 12a4 4 0 01-4-4V7M16 12a4 4 0 004-4V7"/>
+                            </svg>
+                            <span>Large lot with garden and pool</span>
+                        </div>
+                    </div>
+                    <div class="property-price">$1.1M USD</div>
+                    <div class="property-actions">
+                        <button class="btn-view-photos" onclick="openGallery('selvamar')">View photos</button>
+                        <button class="btn-contact" onclick="contactProperty('Selvamar')">Contact</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property 2: Lagos del Sol -->
+            <div class="property-card-mexhome scroll-reveal">
+                <div class="property-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                </div>
+                <div class="property-badge">VENTA/RENTA</div>
+                <div class="property-overlay">
+                    <h3 class="property-title">Casa de Lujo Lagos del Sol</h3>
+                    <div class="property-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Lagos del Sol, Cancún</span>
+                    </div>
+                    <div class="property-stats">
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            </svg>
+                            <span>728m² Terreno</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span>556m² Construcción</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                            <span>2 Pisos</span>
+                        </div>
+                    </div>
+                    <div class="property-price">$19M MXN</div>
+                    <div class="property-actions">
+                        <button class="btn-view-photos" onclick="openGallery('lagos')">Ver Fotos</button>
+                        <button class="btn-contact" onclick="contactProperty('Lagos del Sol')">Contactar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property 3: Villa Magna -->
+            <div class="property-card-mexhome scroll-reveal">
+                <div class="property-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                </div>
+                <div class="property-badge">VENTA</div>
+                <div class="property-overlay">
+                    <h3 class="property-title">Residencia Villa Magna</h3>
+                    <div class="property-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Villa Magna, Cancún</span>
+                    </div>
+                    <div class="property-stats">
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <span>3 Recámaras</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v6a2 2 0 002 2h5.5M21 7v6a2 2 0 01-2 2H14M8 12h8M8 12a4 4 0 01-4-4V7M16 12a4 4 0 004-4V7"/>
+                            </svg>
+                            <span>Alberca + Jacuzzi</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            </svg>
+                            <span>560m² Terreno</span>
+                        </div>
+                    </div>
+                    <div class="property-price">$11.2M MXN</div>
+                    <div class="property-actions">
+                        <button class="btn-view-photos" onclick="openGallery('villamagna')">Ver Fotos</button>
+                        <button class="btn-contact" onclick="contactProperty('Villa Magna')">Contactar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property 4: Cumbres -->
+            <div class="property-card-mexhome scroll-reveal">
+                <div class="property-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                </div>
+                <div class="property-badge">VENTA/RENTA</div>
+                <div class="property-overlay">
+                    <h3 class="property-title">Casa Elegante en Cumbres</h3>
+                    <div class="property-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Cumbres, Cancún</span>
+                    </div>
+                    <div class="property-stats">
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                            <span>3 Pisos</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v6a2 2 0 002 2h5.5M21 7v6a2 2 0 01-2 2H14M8 12h8M8 12a4 4 0 01-4-4V7M16 12a4 4 0 004-4V7"/>
+                            </svg>
+                            <span>Alberca + Jacuzzi</span>
+                        </div>
+                        <div class="property-stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            </svg>
+                            <span>232m² Terreno</span>
+                        </div>
+                    </div>
+                    <div class="property-price">$1.1M USD</div>
+                    <div class="property-actions">
+                        <button class="btn-view-photos" onclick="openGallery('cumbres')">Ver Fotos</button>
+                        <button class="btn-contact" onclick="contactProperty('Cumbres')">Contactar</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features" id="caracteristicas">
-        <h2 class="section-title scroll-reveal">Características Únicas</h2>
-        <p class="section-subtitle scroll-reveal">Esta no es solo una propiedad, es el epicentro del próximo gran desarrollo eco-turístico de Yucatán</p>
+    <!-- Land Section -->
+    <section class="land-section" id="Lands">
+        <h2 class="section-title scroll-reveal">Land in Sisbichén, Yucatán</h2>
+        <p class="section-subtitle scroll-reveal">65 hectares of virgin jungle with cenotes - A unique investment in the heart of the Riviera Maya</p>
         <div class="features-grid">
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -774,8 +1308,8 @@
                         <path d="M3 21h18M3 7v1a3 3 0 003 3h0a3 3 0 003-3V7m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2m0 0v1a3 3 0 003 3h0a3 3 0 003-3V7m-9 4h0a3 3 0 01-3 3v7m6-10h0a3 3 0 003 3v7M9 21v-6a3 3 0 013-3h0a3 3 0 013 3v6"/>
                     </svg>
                 </div>
-                <h3>65 Hectáreas de Selva Virgen</h3>
-                <p>Espacio masivo para proyectos de gran escala en el corazón de la naturaleza maya.</p>
+                <h3>65 Hectares of Virgin Rainforest</h3>
+                <p>Massive space for large-scale projects in the heart of Mayan nature.</p>
             </div>
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -784,8 +1318,8 @@
                         <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
                     </svg>
                 </div>
-                <h3>Cenotes de Cristal</h3>
-                <p>Cuerpos de agua propios, ideales para ecoturismo de lujo o retiros de bienestar.</p>
+                <h3>Crystal Cenotes</h3>
+                <p>Own water bodies, ideal for luxury eco-tourism or wellness retreats.</p>
             </div>
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -793,8 +1327,8 @@
                         <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                     </svg>
                 </div>
-                <h3>Conectividad Total</h3>
-                <p>Acceso vehicular directo. A 40 km de Valladolid y 140 km de Mérida.</p>
+                <h3>Full Connectivity</h3>
+                <p>Direct vehicle access. 40 km from Valladolid and 140 km from Mérida.</p>
             </div>
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -802,8 +1336,8 @@
                         <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                     </svg>
                 </div>
-                <h3>Certeza Jurídica</h3>
-                <p>Propiedad privada, libre de gravamen. No es ejido, es inversión segura.</p>
+                <h3>Legal Certainty</h3>
+                <p>Private property, free of encumbrances. Not ejido, it's a secure investment.</p>
             </div>
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -812,8 +1346,8 @@
                         <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
                 </div>
-                <h3>Ubicación Estratégica</h3>
-                <p>Colindando con el complejo Xibalba de Grupo Xcaret en Sisbichén, Yucatán.</p>
+                <h3>Strategic Location</h3>
+                <p>Adjacent to the Xibalba complex of Grupo Xcaret in Sisbichén, Yucatán.</p>
             </div>
             <div class="feature-card scroll-reveal">
                 <div class="feature-icon">
@@ -821,8 +1355,8 @@
                         <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
                     </svg>
                 </div>
-                <h3>Alta Plusvalía</h3>
-                <p>Oportunidades de este tamaño cada vez más escasas en la península de Yucatán.</p>
+                <h3>High Appreciation Potential</h3>
+                <p>Opportunities of this size are becoming increasingly rare in the Yucatán peninsula.</p>
             </div>
         </div>
     </section>
@@ -831,36 +1365,36 @@
     <section class="location" id="ubicacion">
         <div class="location-content">
             <div class="location-text scroll-reveal">
-                <h2>Ubicación Privilegiada</h2>
-                <p>Situado en Sisbichén, Yucatán, en el epicentro del desarrollo eco-turístico más importante de la región.</p>
+                <h2>Privileged Location</h2>
+                <p>Our properties are located in the best zones of Cancún and the Riviera Maya, with access to the best amenities and facilities.</p>
                 <div class="location-highlights">
                     <div class="highlight-item">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
                             <circle cx="12" cy="10" r="3"/>
                         </svg>
-                        <p><strong>Colindante con Xibalba</strong> - Grupo Xcaret</p>
+                        <p><strong>Properties in Sisbichén</strong> - Adjacent to Xibalba Xcaret</p>
                     </div>
                     <div class="highlight-item">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
                             <path d="M9 22V12h6v10"/>
                         </svg>
-                        <p><strong>40 km de Valladolid</strong> - Pueblo Mágico</p>
+                        <p><strong>Houses in Cancún</strong> - Premium residential zones</p>
                     </div>
                     <div class="highlight-item">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="3" y="3" width="18" height="18" rx="2"/>
                             <path d="M3 9h18M9 21V9"/>
                         </svg>
-                        <p><strong>140 km de Mérida</strong> - Capital de Yucatán</p>
+                        <p><strong>Close to Everything </strong>- Airport, beaches, amenities</p>
                     </div>
                     <div class="highlight-item">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M3 7v6a2 2 0 002 2h5.5M21 7v6a2 2 0 01-2 2H14M8 12h8M8 12a4 4 0 01-4-4V7M16 12a4 4 0 004-4V7"/>
                             <path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
                         </svg>
-                        <p><strong>Cerca de Playa del Carmen</strong> - y Riviera Maya</p>
+                        <p><strong>Riviera Maya</strong> - The paradise of the Mexican Caribbean</p>
                     </div>
                 </div>
             </div>
@@ -872,28 +1406,28 @@
 
     <!-- Gallery Section -->
     <section class="gallery" id="galeria">
-        <h2 class="section-title scroll-reveal">Descubre el Paraíso</h2>
-        <p class="section-subtitle scroll-reveal">Explora la belleza natural de los cenotes y la selva maya</p>
+        <h2 class="section-title scroll-reveal">Discover the Paradise</h2>
+        <p class="section-subtitle scroll-reveal">Explore the natural beauty of cenotes and the Maya jungle</p>
         <div class="gallery-grid">
             <div class="gallery-item scroll-reveal">
                 <img src="cenote.jpeg" alt="Cenote de cristal">
                 <div class="gallery-overlay">
                     <h3>Cenote de Cristal</h3>
-                    <p>Aguas cristalinas en el corazón de la selva</p>
+                    <p>Crystal clear waters in the heart of the jungle</p>
                 </div>
             </div>
             <div class="gallery-item scroll-reveal">
                 <img src="selva.jpeg" alt="Selva virgen">
                 <div class="gallery-overlay">
-                    <h3>Selva Virgen</h3>
-                    <p>Naturaleza intacta y biodiversidad única</p>
+                    <h3>Virgin Jungle</h3>
+                    <p>Intact nature and unique biodiversity</p>
                 </div>
             </div>
             <div class="gallery-item scroll-reveal">
                 <img src="ubicacion.jpeg" alt="Ubicación estratégica">
                 <div class="gallery-overlay">
-                    <h3>Ubicación Estratégica</h3>
-                    <p>En el centro de la Riviera Maya</p>
+                    <h3>Strategic Location</h3>
+                    <p>At the center of the Riviera Maya</p>
                 </div>
             </div>
         </div>
@@ -901,21 +1435,21 @@
 
     <!-- Investment Section -->
     <section class="investment" id="inversion">
-        <h2 class="section-title scroll-reveal">Potencial de Inversión</h2>
+        <h2 class="section-title scroll-reveal">Investment Potential</h2>
         <div class="investment-content">
             <div class="investment-image scroll-reveal">
                 <img src="glamping.png" alt="Inversión">
             </div>
             <div class="investment-text scroll-reveal">
-                <h2>Oportunidades Ilimitadas</h2>
+                <h2>Unlimited Opportunities</h2>
                 <ul class="investment-list">
                     <li>
                         <svg class="icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
                         <div class="content">
-                            <h4>Glamping de Lujo</h4>
-                            <p>Desarrolla un exclusivo resort eco-turístico aprovechando los cenotes naturales.</p>
+                            <h4>Luxury Glamping</h4>
+                            <p>Develop an exclusive eco-touristic resort taking advantage of natural cenotes.</p>
                         </div>
                     </li>
                     <li>
@@ -923,8 +1457,8 @@
                             <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                         <div class="content">
-                            <h4>Residencias Eco-Sustentables</h4>
-                            <p>Crea un desarrollo residencial en armonía con la naturaleza.</p>
+                            <h4>Eco-Sustainable Residences</h4>
+                            <p>Create a residential development in harmony with nature.</p>
                         </div>
                     </li>
                     <li>
@@ -932,8 +1466,8 @@
                             <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                         </svg>
                         <div class="content">
-                            <h4>Retiros de Bienestar</h4>
-                            <p>Espacio ideal para wellness centers y experiencias holísticas.</p>
+                            <h4>Wellness Retreats</h4>
+                            <p>Ideal space for wellness centers and holistic experiences.</p>
                         </div>
                     </li>
                     <li>
@@ -941,8 +1475,8 @@
                             <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         <div class="content">
-                            <h4>Reserva Territorial</h4>
-                            <p>Inversión segura con alta plusvalía garantizada por la ubicación.</p>
+                            <h4>Territorial Reserve</h4>
+                            <p>Secure investment with high guaranteed appreciation due to location.</p>
                         </div>
                     </li>
                 </ul>
@@ -952,28 +1486,40 @@
 
     <!-- CTA Section -->
     <section class="cta-section" id="contacto">
-        <h2 class="scroll-reveal">¡No Dejes Que Otro Se Quede Con El Paraíso!</h2>
-        <p class="scroll-reveal">Las oportunidades de este tamaño con cenotes son cada vez más escasas en Yucatán. Agenda tu visita hoy mismo.</p>
+        <h2 class="scroll-reveal">Find Your Dream Property!</h2>
+        <p class="scroll-reveal">Contact us today and discover the best investment opportunities in Cancún and the Riviera Maya.</p>
         
         <div class="contact-form scroll-reveal">
             <form id="contactForm">
                 <div class="form-group">
-                    <label for="name">Nombre Completo</label>
+                    <label for="name">Full Name</label>
                     <input type="text" id="name" name="name" required>
                 </div>
                 <div class="form-group">
-                    <label for="email">Correo Electrónico</label>
+                    <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" required>
                 </div>
                 <div class="form-group">
-                    <label for="phone">Teléfono</label>
+                    <label for="phone">Phone Number</label>
                     <input type="tel" id="phone" name="phone" required>
                 </div>
                 <div class="form-group">
-                    <label for="message">Mensaje</label>
-                    <textarea id="message" name="message" placeholder="Cuéntanos sobre tu proyecto o solicita más información..." required></textarea>
+                    <label for="interest">Interested in:</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Select an option</option>
+                        <option value="terrenos">Land in Sisbichén</option>
+                        <option value="selvamar">Selvamar House</option>
+                        <option value="lagos">Lagos del Sol House</option>
+                        <option value="villamagna">Villa Magna House</option>
+                        <option value="cumbres">Cumbres House</option>
+                        <option value="otros">Other property</option>
+                    </select>
                 </div>
-                <button type="submit" class="submit-btn">Enviar Consulta</button>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your interest..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send</button>
             </form>
         </div>
     </section>
@@ -983,39 +1529,73 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Cancunland Sales</h3>
-                <p>Tu puerta de entrada a inversiones únicas en la Riviera Maya y Yucatán.</p>
+                <p>Welcome to your ally in acquiring the property of your dreams, with the best options in comfort, luxury and quality to make your buying experience a true pleasure.</p>
                 <div class="social-links">
                     <a href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-                    <a href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
                     <a href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>
                 </div>
             </div>
             <div class="footer-section">
                 <h3>Enlaces Rápidos</h3>
-                <a href="#inicio">Inicio</a>
-                <a href="#caracteristicas">Características</a>
-                <a href="#ubicacion">Ubicación</a>
-                <a href="#galeria">Galería</a>
-                <a href="#inversion">Inversión</a>
+                <a href="#inicio">Home</a>
+                <a href="#Lands">Lands</a>
+                <a href="#Homes">Lux Homes</a>
+                <!-- <a href="#ubicacion">Ubicación</a> -->
+                <a href="#contacto">Contact us</a>
             </div>
             <div class="footer-section">
-                <h3>Contacto</h3>
+                <h3>Contact us</h3>
                 <p>📧 info@cancunlandsales.com</p>
                 <p>📱 +52 (998) 123-4567</p>
-                <p>📍 Sisbichén, Yucatán, México</p>
+                <p>📍 Cancún, Quintana Roo, México</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Cancunland Sales. Todos los derechos reservados.</p>
+            <p>&copy; 2026 Cancunland Sales. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/5219981234567?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20el%20terreno%20en%20Sisbichén" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/5219981234567?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20las%20propiedades" class="whatsapp-float" target="_blank">
         <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.297c-2.477 0-4.902-0.687-7.020-1.99l-0.5-0.297-4.262 1.14 1.15-4.273-0.32-0.517c-1.43-2.272-2.181-4.898-2.181-7.593 0-7.72 6.28-14 14-14s14 6.28 14 14-6.28 14-14 14zM22.207 19.293c-0.387-0.193-2.287-1.127-2.64-1.257-0.353-0.13-0.61-0.193-0.867 0.193s-0.997 1.257-1.223 1.513c-0.227 0.257-0.453 0.29-0.84 0.097s-1.637-0.603-3.117-1.923c-1.153-1.027-1.93-2.297-2.157-2.683s-0.023-0.593 0.17-0.787c0.173-0.173 0.387-0.453 0.58-0.68s0.257-0.387 0.387-0.647c0.13-0.257 0.065-0.483-0.033-0.68s-0.867-2.087-1.187-2.857c-0.313-0.75-0.63-0.648-0.867-0.66-0.223-0.010-0.48-0.013-0.737-0.013s-0.677 0.097-1.030 0.483-1.353 1.32-1.353 3.22 1.383 3.733 1.577 3.99 2.723 4.157 6.597 5.83c0.923 0.398 1.643 0.637 2.203 0.817 0.927 0.293 1.77 0.253 2.437 0.153 0.743-0.11 2.287-0.933 2.607-1.837s0.32-1.677 0.223-1.837-0.353-0.257-0.74-0.45z"/>
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.297c-2.477 0-4.902-0.687-7.020-1.99l-0.5-0.297-4.262 1.14 1.15-4.273-0.32-0.517c-1.43-2.272-2.181-4.898-2.181-7.593 0-7.72 6.28-14 14-14s14 6.28 14 14-6.28 14-14 14zM22.207 19.293c-0.387-0.193-2.287-1.127-2.64-1.257-0.353-0.13-0.61-0.193-0.867 0.193s-0.997 1.257-1.223 1.513c-0.227 0.257-0.453 0.29-0.84 0.097s-1.637-0.603-3.117-1.923c-1.153-1.027-1.93-2.297-2.157-2.683s-0.023-0.593 0.17-0.787c0.173-0.173 0.387-0.453 0.58-0.68s0.257-0.387 0.387-0.647c0.13-0.257 0.065-0.483-0.033-0.68s-0.867-2.087-1.187-2.857c-0.313-0.75-0.63-0.648-0.867-0.66-0.223-0.010-0.48-0.013-0.737-0.013s-0.677 0.097-1.030 0.483-1.353 1.32-1.353 3.22 1.383 3.733 1.577 3.99 2.723 4.157 6.597 5.83c0.923 0.398 1.643 0.637 2.203 0.817 0.927 0.293 1.770 0.253 2.437 0.153 0.743-0.11 2.287-0.933 2.607-1.837s0.32-1.677 0.223-1.837-0.353-0.257-0.74-0.45z"/>
         </svg>
     </a>
+
+    <!-- Photo Gallery Modal -->
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeGallery()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </div>
+            
+            <div class="gallery-main">
+                <img id="mainImage" src="" alt="Propiedad">
+                <div class="gallery-nav">
+                    <button onclick="prevImage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <button onclick="nextImage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-thumbnails" id="thumbnails">
+                <!-- Thumbnails will be added dynamically -->
+            </div>
+
+            <div class="gallery-info" id="galleryInfo">
+                <!-- Property info will be added dynamically -->
+            </div>
+        </div>
+    </div>
 
     <script>
         // Mobile menu toggle
@@ -1065,6 +1645,136 @@
             observer.observe(el);
         });
 
+        // Property contact function
+        function contactProperty(propertyName) {
+            const message = `Hello, I'm interested in the property: ${propertyName}. Could you give me more information?`;
+            const whatsappURL = `https://wa.me/5219981234567?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Photo gallery data (you can add real image URLs here)
+        const propertyGalleries = {
+            selvamar: {
+                title: 'Luxury House in Selvamar',
+                images: [
+                    'propiedad1-1.jpg',
+                    'propiedad1-2.jpg',
+                    'propiedad1-3.jpg',
+                    'propiedad1-4.jpg',
+                    'propiedad1-5.jpg',
+                    'propiedad1-6.jpg',
+                    'propiedad1-7.jpg',
+                    'propiedad1-8.jpg'
+                ],
+                features: ['4 bedrooms', '4.5 bathrooms', '2 living rooms', 'Fully equipped kitchen', 'Dining room', 'Bar', 'Laundry area', 'Luxury finishes']
+            },
+            lagos: {
+                title: 'Casa de Lujo Lagos del Sol',
+                images: [
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_59_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_27_53_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_58_PM.jpeg'
+                ],
+                features: ['728m² Terreno', '556m² Construcción', '2 Pisos', 'Estacionamiento 3 autos', 'Alberca', 'Jardines', 'Cuarto de servicio']
+            },
+            villamagna: {
+                title: 'Residencia de Lujo Villa Magna',
+                images: [
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_58_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_27_53_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_59_PM.jpeg'
+                ],
+                features: ['3 Recámaras', 'Walk-in closets', 'Alberca con cascada', 'Jacuzzi', 'Jardín grande', 'Pozo privado', '2 Bodegas']
+            },
+            cumbres: {
+                title: 'Casa Elegante en Cumbres',
+                images: [
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_27_53_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_58_PM.jpeg',
+                    '/mnt/user-data/uploads/WhatsApp_Image_2026-02-09_at_4_26_59_PM.jpeg'
+                ],
+                features: ['3 Pisos', '232m² Terreno', '345m² Construcción', 'Terraza con jacuzzi', 'Alberca con cascada', 'Acabados finos', 'Casa club']
+            }
+        };
+
+        let currentGallery = null;
+        let currentImageIndex = 0;
+
+        function openGallery(propertyId) {
+            currentGallery = propertyGalleries[propertyId];
+            currentImageIndex = 0;
+            
+            const modal = document.getElementById('galleryModal');
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.getElementById('thumbnails');
+            const galleryInfo = document.getElementById('galleryInfo');
+            
+            // Set main image
+            mainImage.src = currentGallery.images[0];
+            
+            // Create thumbnails
+            thumbnails.innerHTML = currentGallery.images.map((img, index) => `
+                <div class="gallery-thumb ${index === 0 ? 'active' : ''}" onclick="selectImage(${index})">
+                    <img src="${img}" alt="Foto ${index + 1}">
+                </div>
+            `).join('');
+            
+            // Create property info
+            galleryInfo.innerHTML = `
+                <h2>${currentGallery.title}</h2>
+                <div class="features-list">
+                    ${currentGallery.features.map(feature => `
+                        <div class="feature-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>${feature}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').classList.remove('active');
+        }
+
+        function selectImage(index) {
+            currentImageIndex = index;
+            document.getElementById('mainImage').src = currentGallery.images[index];
+            
+            // Update active thumbnail
+            document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % currentGallery.images.length;
+            selectImage(currentImageIndex);
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + currentGallery.images.length) % currentGallery.images.length;
+            selectImage(currentImageIndex);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('galleryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeGallery();
+            }
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeGallery();
+            }
+        });
+
         // Form submission
         document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -1072,18 +1782,18 @@
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
             const phone = document.getElementById('phone').value;
+            const interest = document.getElementById('interest').value;
             const message = document.getElementById('message').value;
             
-            // Create WhatsApp message
             const whatsappMessage = `Hola, me llamo ${name}. 
 Email: ${email}
 Teléfono: ${phone}
+Interesado en: ${interest}
 Mensaje: ${message}`;
             
             const whatsappURL = `https://wa.me/5219981234567?text=${encodeURIComponent(whatsappMessage)}`;
             window.open(whatsappURL, '_blank');
             
-            // Reset form
             e.target.reset();
             alert('¡Gracias por tu interés! Te redirigiremos a WhatsApp.');
         });
